@@ -1,4 +1,8 @@
 const articleCovers: Record<string, { src: string; alt: string }> = {
+  "ai-agent-release-management": {
+    src: "/blog/ai-agent-release-management.svg",
+    alt: "نمودار چرخه نسخه‌بندی، آزمون و انتشار مرحله‌ای ایجنت هوش مصنوعی با مسیر بازگشت امن",
+  },
   "ai-agent-finops-cost-per-outcome": {
     src: "/blog/ai-agent-finops-cost-per-outcome.webp",
     alt: "ماشین‌حساب، دفتر هزینه و مهره‌های شیشه‌ای روی کارت‌های مراحل کار برای نمایش هزینه هر نتیجه موفق",
