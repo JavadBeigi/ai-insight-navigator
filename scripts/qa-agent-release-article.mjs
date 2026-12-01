@@ -68,7 +68,10 @@ try {
       sources: [...document.querySelectorAll('section[aria-labelledby="sources-title"] a')].map(
         (a) => a.href,
       ),
-      links: [...document.querySelectorAll("article a")].map((a) => a.getAttribute("href")),
+      links: [...document.querySelectorAll("article a")].map((a) => {
+        const href = a.getAttribute("href");
+        return href?.startsWith("http") ? new URL(href).pathname : href;
+      }),
       images: [...document.querySelectorAll("article img")].map((i) => ({
         loaded: i.complete && i.naturalWidth > 0,
         alt: i.alt,
