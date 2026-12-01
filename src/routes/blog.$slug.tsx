@@ -1,7 +1,4 @@
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { formatDate } from "@/lib/site";
@@ -28,7 +25,7 @@ function renderInlineLinks(text: string) {
       return <strong key={index} className="font-black text-foreground">{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`")) {
-      return <code key={index} className="rounded bg-secondary px-1.5 py-0.5 text-sm text-cyan">{part.slice(1, -1)}</code>;
+      return <code key={index} className="rounded bg-white/10 px-1.5 py-0.5 text-sm text-cyan">{part.slice(1, -1)}</code>;
     }
 
     return part;
@@ -92,7 +89,7 @@ function ArticleBody({ content }: { content: string }) {
           return (
             <div key={index} className="my-8 overflow-x-auto rounded-2xl border border-border">
               <table className="w-full min-w-[640px] border-collapse text-right text-sm">
-                <thead className="bg-secondary text-foreground">
+                <thead className="bg-white/5 text-foreground">
                   <tr>
                     {rows[0].map((cell) => (
                       <th key={cell} className="border-b border-border px-4 py-3 font-black">{renderInlineLinks(cell)}</th>
@@ -241,7 +238,7 @@ function ArticlePage() {
     : null;
 
   return (
-    <main className="page-shell article-page min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background text-foreground">
       {isPreview && article.status !== "published" && (
         <div className="bg-amber-400 px-4 py-3 text-center text-sm font-bold text-slate-950">
           پیش‌نمایش امن مقاله — این نسخه هنوز برای بازدیدکنندگان منتشر نشده است.
@@ -261,8 +258,17 @@ function ArticlePage() {
           }}
         />
       )}
-      <SiteHeader />
-            <article className="article-print-root mx-auto max-w-3xl px-6 py-20">
+      <header className="border-b border-border">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6">
+          <Link to="/" className="text-lg font-black">
+            nexation<span className="text-cyan">.</span>
+          </Link>
+          <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground">
+            همه مقاله‌ها
+          </Link>
+        </div>
+      </header>
+      <article className="mx-auto max-w-3xl px-6 py-20">
         <div className="flex flex-wrap items-center gap-3 text-sm text-cyan">
           <span>{seo?.author ?? "تیم nexation"}</span>
           <span aria-hidden="true">•</span>
@@ -281,17 +287,15 @@ function ArticlePage() {
         </h1>
         {article.excerpt && (
           <p className="mt-7 text-lg leading-8 text-muted-foreground">{article.excerpt}</p>
-                    )}
-<div className="mt-8" data-pdf-action>
-          <ArticlePdfButton title={article.title} />
-        </div>
-
+        )}
         {(cover || seo?.image) && (
           <img
             src={cover?.src ?? seo?.image}
             alt={cover?.alt ?? seo?.imageAlt}
             width={1200}
             height={630}
+            fetchPriority="high"
+            decoding="async"
             className="mt-10 aspect-[1200/630] w-full rounded-3xl border border-border object-cover"
           />
         )}
@@ -339,18 +343,6 @@ function ArticlePage() {
             </ul>
           </nav>
         ) : null}
-        <section
-          className="mt-14 flex flex-col gap-6 rounded-3xl border border-cyan/25 bg-gradient-to-br from-cyan/10 to-primary/5 p-7 sm:flex-row sm:items-center sm:justify-between"
-          data-pdf-action
-        >
-          <div>
-            <h2 className="text-xl font-black">این مقاله را برای بعد نگه دارید</h2>
-            <p className="mt-2 max-w-lg text-sm leading-7 text-muted-foreground">
-              نسخه A4 مقاله را همراه با تصویر و منابع نگه دارید. پس از کلیک، در پنجره چاپ گزینه «ذخیره به‌صورت PDF» را انتخاب کنید.
-            </p>
-          </div>
-          <ArticlePdfButton title={article.title} />
-        </section>
 
         <aside className="mt-14 rounded-3xl border border-cyan/30 bg-cyan/5 p-8">
           <h2 className="text-2xl font-black">ایجنت مناسب سازمان شما از کجا شروع می‌شود؟</h2>
@@ -366,52 +358,6 @@ function ArticlePage() {
         </aside>
         <BlogComments articleId={article.id} />
       </article>
-      <SiteFooter />
     </main>
-  );
-}
-
-
-
-function ArticlePdfButton({ title }: { title: string }) {
-  const [preparing, setPreparing] = useState(false);
-
-  async function openPdfDialog() {
-    if (preparing) return;
-    setPreparing(true);
-    const previousTitle = document.title;
-    try {
-      await document.fonts.ready;
-      const images = document.querySelectorAll<HTMLImageElement>(".article-print-root img");
-      await Promise.all(Array.from(images, (image) => image.decode().catch(() => undefined)));
-      document.title = `${title} - nexation`;
-      window.print();
-    } finally {
-      document.title = previousTitle;
-      setPreparing(false);
-    }
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={openPdfDialog}
-      disabled={preparing}
-      aria-busy={preparing}
-      title="در پنجره چاپ، گزینه ذخیره به‌صورت PDF را انتخاب کنید"
-      data-pdf-action
-      className="group inline-flex items-center gap-3 rounded-2xl border border-cyan/30 bg-cyan/10 px-5 py-3 text-right font-bold text-cyan transition hover:-translate-y-0.5 hover:border-cyan/60 hover:bg-cyan/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan max-sm:w-full max-sm:justify-center"
-      aria-label={`دانلود نسخه PDF مقاله ${title}`}
-    >
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cyan/15 transition group-hover:bg-cyan/25">
-        <Download className="size-5" aria-hidden="true" />
-      </span>
-      <span>
-        <span className="block text-sm">{preparing ? "آماده‌سازی PDF…" : "دانلود نسخه PDF"}</span>
-        <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
-          مناسب مطالعه، اشتراک‌گذاری و چاپ
-        </span>
-      </span>
-    </button>
   );
 }
