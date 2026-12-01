@@ -1,5 +1,3 @@
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -8,7 +6,10 @@ import { articleSeoBySlug } from "@/lib/article-seo";
 import { getArticleCover } from "@/lib/article-covers";
 import type { Database } from "@/lib/database.types";
 
-type Article = Database["public"]["Tables"]["articles"]["Row"];
+type Article = Pick<
+  Database["public"]["Tables"]["articles"]["Row"],
+  "id" | "slug" | "title" | "excerpt" | "published_at"
+>;
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
@@ -38,7 +39,7 @@ function BlogPage() {
   useEffect(() => {
     void supabase
       .from("articles")
-      .select("*")
+      .select("id, slug, title, excerpt, published_at")
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .then(({ data }) => {
@@ -48,8 +49,17 @@ function BlogPage() {
   }, []);
 
   return (
-    <main className="page-shell blog-page min-h-screen bg-background text-foreground">
-      <SiteHeader />
+    <main className="min-h-screen bg-background text-foreground">
+      <header className="border-b border-border bg-background/90">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <Link to="/" className="text-lg font-black">
+            nexation<span className="text-cyan">.</span>
+          </Link>
+          <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">
+            بازگشت به سایت
+          </Link>
+        </div>
+      </header>
       <section className="mx-auto max-w-6xl px-6 py-20">
         <p className="text-sm font-bold text-cyan">دانش و تجربه</p>
         <h1 className="mt-3 text-4xl font-black md:text-6xl">بلاگ nexation</h1>
@@ -65,7 +75,7 @@ function BlogPage() {
           </div>
         ) : (
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article) => {
+            {articles.map((article, articleIndex) => {
               const cover = getArticleCover(article.slug);
               const seoImage = articleSeoBySlug[article.slug];
 
@@ -82,7 +92,9 @@ function BlogPage() {
                     alt={cover?.alt ?? seoImage?.imageAlt}
                     width={600}
                     height={315}
-                    loading="lazy"
+                    loading={articleIndex === 0 ? "eager" : "lazy"}
+                    fetchPriority={articleIndex === 0 ? "high" : "auto"}
+                    decoding="async"
                     className="aspect-[1200/630] w-full object-cover"
                   />
                 )}
@@ -104,7 +116,6 @@ function BlogPage() {
           </div>
         )}
       </section>
-      <SiteFooter />
     </main>
   );
 }

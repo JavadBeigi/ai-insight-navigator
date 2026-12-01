@@ -185,7 +185,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "Shadow AI در سازمان؛ راهنمای کشف و حاکمیت | nexation",
     metaDescription:
       "Shadow AI چیست و چگونه ابزارها و ایجنت‌های پنهان را مدیریت کنیم؟ راهنمای عملی موجودی AI، طبقه‌بندی ریسک، سیاست و برنامه 30 روزه.",
-    image: "https://nexation.ir/blog/shadow-ai-governance-enterprise.png",
+    image: "https://nexation.ir/blog/shadow-ai-governance-enterprise.jpg",
     imageAlt: "تیم امنیت و فناوری سازمان در حال کشف و مدیریت ابزارهای هوش مصنوعی پنهان",
     author: "تیم nexation",
     readingTime: "15 دقیقه مطالعه",
@@ -214,7 +214,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "حافظه ایجنت هوش مصنوعی؛ امنیت و حریم خصوصی | nexation",
     metaDescription:
       "حافظه ایجنت هوش مصنوعی را چگونه امن طراحی کنیم؟ راهنمای Scope، TTL، حریم خصوصی، حذف داده و مقابله با Memory Poisoning را بخوانید.",
-    image: "https://nexation.ir/blog/ai-agent-memory-governance.png",
+    image: "https://nexation.ir/blog/ai-agent-memory-governance.jpg",
     imageAlt: "متخصص حاکمیت داده در حال مدیریت حافظه ایجنت هوش مصنوعی در یک محیط سازمانی",
     author: "تیم nexation",
     readingTime: "۱۷ دقیقه مطالعه",
@@ -244,7 +244,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "هویت ایجنت هوش مصنوعی و معماری Zero Trust | nexation",
     metaDescription:
       "چگونه برای ایجنت هوش مصنوعی هویت مستقل، مجوز کمینه و توکن کوتاه‌عمر بسازیم؟ معماری Zero Trust و چک‌لیست Production را بخوانید.",
-    image: "https://nexation.ir/blog/zero-trust-ai-agent-identity.png",
+    image: "https://nexation.ir/blog/zero-trust-ai-agent-identity.jpg",
     imageAlt: "کارشناس امنیت سازمانی در حال پایش هویت و دسترسی ایجنت‌های هوش مصنوعی",
     author: "تیم nexation",
     readingTime: "۱۶ دقیقه مطالعه",
@@ -327,7 +327,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "MCP چیست؟ اتصال ایجنت به ابزارهای سازمانی | nexation",
     metaDescription:
       "پروتکل MCP چگونه ایجنت هوش مصنوعی را به داده و ابزارهای سازمانی متصل می‌کند؟ معماری، کاربرد، امنیت و نقشه راه استقرار MCP را بخوانید.",
-    image: "https://nexation.ir/blog/model-context-protocol-mcp-enterprise-guide.png",
+    image: "https://nexation.ir/blog/model-context-protocol-mcp-enterprise-guide.jpg",
     imageAlt: "ایجنت هوش مصنوعی متصل از طریق MCP به داده‌ها و ابزارهای سازمانی",
     author: "تیم nexation",
     readingTime: "۱۶ دقیقه مطالعه",
@@ -410,7 +410,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "ارزیابی ایجنت هوش مصنوعی؛ Evals و KPI سازمانی | nexation",
     metaDescription:
       "چگونه آمادگی Production ایجنت هوش مصنوعی را بسنجیم؟ طراحی Evals، تحلیل مسیر اجرا، KPIهای سازمانی و معیارهای Go/No-Go را بیاموزید.",
-    image: "https://nexation.ir/blog/ai-agent-evaluation-enterprise-kpis.png",
+    image: "https://nexation.ir/blog/ai-agent-evaluation-enterprise-kpis.jpg",
     imageAlt: "تیم سازمانی در حال طراحی آزمون‌ها و شاخص‌های ارزیابی ایجنت هوش مصنوعی",
     author: "تیم nexation",
     readingTime: "۱۵ دقیقه مطالعه",
@@ -488,7 +488,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "Prompt Injection چیست؟ امنیت ایجنت هوش مصنوعی | nexation",
     metaDescription:
       "Prompt Injection چگونه ایجنت هوش مصنوعی را فریب می‌دهد؟ تفاوت حمله مستقیم و غیرمستقیم و راهکارهای محافظت از اطلاعات سازمان را بخوانید.",
-    image: "https://nexation.ir/blog/ai-agent-prompt-injection-security.png",
+    image: "https://nexation.ir/blog/ai-agent-prompt-injection-security.jpg",
     imageAlt: "کارشناسان امنیت سایبری در حال بررسی یک رخداد مربوط به ایجنت هوش مصنوعی",
     author: "تیم nexation",
     readingTime: "۱۲ دقیقه مطالعه",
@@ -540,7 +540,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "ایجنت هوش مصنوعی چیست؟ راهنمای AI Agent سازمانی | nexation",
     metaDescription:
       "ایجنت هوش مصنوعی چگونه با مدل، ابزار و داده وظایف چندمرحله‌ای را انجام می‌دهد؟ معماری، کاربردها، امنیت و مسیر استقرار AI Agent سازمانی را بخوانید.",
-    image: "https://nexation.ir/blog/ai-agent-enterprise-guide.png",
+    image: "https://nexation.ir/blog/ai-agent-enterprise-guide.jpg",
     imageAlt: "تصویر مفهومی ایجنت هوش مصنوعی متصل به داده، اسناد، تحلیل و ابزارهای سازمانی",
     author: "تیم nexation",
     readingTime: "۱۲ دقیقه مطالعه",
@@ -593,7 +593,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "ساختار سازمانی لوزی‌شکل و نقش ایجنت‌ها | nexation",
     metaDescription:
       "ساختار سازمانی لوزی‌شکل چگونه با تیم‌های انسان و ایجنت ساخته می‌شود؟ نقش لایه‌ها، مزایا، ریسک‌ها و نقشه راه طراحی سازمان عامل‌محور را بخوانید.",
-    image: "https://nexation.ir/blog/diamond-shaped-agentic-organization.png",
+    image: "https://nexation.ir/blog/diamond-shaped-agentic-organization.jpg",
     imageAlt: "ساختار سازمانی لوزی‌شکل با مدیران، متخصصان انسانی و شبکه ایجنت‌های هوش مصنوعی",
     author: "تیم nexation",
     readingTime: "۱۴ دقیقه مطالعه",
