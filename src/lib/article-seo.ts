@@ -12,6 +12,84 @@ export type ArticleSeo = {
 };
 
 export const articleSeoBySlug: Record<string, ArticleSeo> = {
+  "ai-agent-release-management": {
+    metaTitle: "انتشار ایجنت هوش مصنوعی در سازمان؛ نسخه‌بندی و بازگشت امن | nexation",
+    metaDescription:
+      "برای انتشار امن ایجنت هوش مصنوعی، نسخه مدل و ابزارها را ثبت کنید، آزمون‌های رگرسیون و اجرای آزمایشی داشته باشید و مسیر بازگشت را پیش از تولید آماده کنید.",
+    image: "https://nexation.ir/blog/ai-agent-release-management.svg",
+    imageAlt: "نمودار چرخه نسخه‌بندی، آزمون و انتشار مرحله‌ای ایجنت هوش مصنوعی با مسیر بازگشت امن",
+    author: "تیم nexation",
+    readingTime: "۱۳ دقیقه مطالعه",
+    keywords: [
+      "انتشار ایجنت هوش مصنوعی",
+      "مدیریت نسخه AI Agent",
+      "استقرار ایجنت در سازمان",
+      "آزمون رگرسیون هوش مصنوعی",
+      "بازگشت نسخه ایجنت",
+    ],
+    sources: [
+      {
+        name: "Microsoft — Agent development lifecycle",
+        url: "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle",
+      },
+      {
+        name: "Microsoft — Canary release for hosted agents",
+        url: "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent-production",
+      },
+      {
+        name: "NIST — AI RMF Playbook: Manage",
+        url: "https://airc.nist.gov/airmf-resources/playbook/manage/",
+      },
+      {
+        name: "OpenAI — Evaluation best practices",
+        url: "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      },
+      {
+        name: "OpenAI — Model optimization",
+        url: "https://developers.openai.com/api/docs/guides/model-optimization",
+      },
+    ],
+    relatedLinks: [
+      {
+        title: "ارزیابی ایجنت و KPIهای سازمانی",
+        href: "/blog/ai-agent-evaluation-enterprise-kpis",
+      },
+      {
+        title: "هویت و دسترسی Zero Trust برای ایجنت‌ها",
+        href: "/blog/zero-trust-ai-agent-identity",
+      },
+      {
+        title: "تأیید انسانی برای اقدامات ایجنت",
+        href: "/blog/human-in-the-loop-ai-agent-approvals",
+      },
+      {
+        title: "مدیریت هزینه ایجنت بر اساس نتیجه",
+        href: "/blog/ai-agent-finops-cost-per-outcome",
+      },
+    ],
+    faqs: [
+      {
+        question: "برای هر تغییر پرامپت باید نسخه جدید بسازیم؟",
+        answer:
+          "اگر تغییر می‌تواند رفتار، دسترسی، هزینه یا نتیجه ایجنت را عوض کند، آن را در نسخه ثبت کنید و آزمون مرتبط را اجرا کنید. تغییرات نگارشی کم‌اثر هم باید قابل ردیابی باشند، حتی اگر نیاز به انتشار مستقل نداشته باشند.",
+      },
+      {
+        question: "آیا درصد ثابتی برای ترافیک canary وجود دارد؟",
+        answer:
+          "نه. اندازه نمونه باید با ریسک، حجم استفاده و توان تشخیص تفاوت متناسب باشد. canary یک روش کنترل انتشار است و درصدهای ثابت بدون توجه به فرایند سازمانی توصیه عمومی محسوب نمی‌شوند.",
+      },
+      {
+        question: "اگر مدل پایه تغییر نکند ولی ابزار عوض شود، نسخه جدید لازم است؟",
+        answer:
+          "بله. تغییر ابزار، مجوز، طرح ورودی و خروجی، منبع بازیابی یا گردش‌کار می‌تواند رفتار ایجنت را تغییر دهد. همه اجزای مؤثر در رفتار باید بخشی از شناسنامه انتشار باشند.",
+      },
+      {
+        question: "آیا بازگشت به نسخه قبلی همیشه مسئله را حل می‌کند؟",
+        answer:
+          "نه. بازگشت نرم‌افزار، اثرهای بیرونی قبلی مانند ثبت سفارش یا ارسال پیام را برنمی‌گرداند. برای عملیات جانبی، توقف اضطراری، ثبت رویداد و روش جبران اثر را جداگانه طراحی کنید.",
+      },
+    ],
+  },
   "ai-agent-finops-cost-per-outcome": {
     metaTitle: "کنترل هزینه ایجنت هوش مصنوعی و FinOps | nexation",
     metaDescription: "هزینه AI Agent را با معیار هزینه هر کار موفق مدیریت کنید؛ مثال عددی، بودجه چندلایه، کنترل حلقه‌ها و برنامه اجرایی ۳۰روزه برای سازمان‌ها.",
