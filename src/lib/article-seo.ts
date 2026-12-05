@@ -121,7 +121,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "RAG یا Fine-tuning یا AI Agent؟ راهنمای انتخاب | nexation",
     metaDescription:
       "برای مسئله سازمانی خود RAG، Fine-tuning، Workflow یا AI Agent انتخاب کنیم؟ چارچوب تصمیم، ماتریس مقایسه، سناریو و نقشه اجرای مرحله‌ای را بخوانید.",
-    image: "https://nexation.ir/blog/rag-fine-tuning-ai-agent-decision-framework.png",
+    image: "https://nexation.ir/blog/rag-fine-tuning-ai-agent-decision-framework.jpg",
     imageAlt: "تیم راهبرد و فناوری سازمان در حال مقایسه معماری RAG، Fine-tuning و AI Agent",
     author: "تیم nexation",
     readingTime: "۱۴ دقیقه مطالعه",
@@ -197,7 +197,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
     metaTitle: "تأیید انسانی ایجنت هوش مصنوعی؛ راهنمای HITL | nexation",
     metaDescription:
       "تأیید انسانی ایجنت‌ها را کجا و چگونه اجرا کنیم؟ راهنمای مرز اختیار، صف تأیید، اعتبارسنجی دوباره، توقف امن و KPIهای HITL سازمانی.",
-    image: "https://nexation.ir/blog/human-in-the-loop-ai-agent-approvals.png",
+    image: "https://nexation.ir/blog/human-in-the-loop-ai-agent-approvals.jpg",
     imageAlt: "دست انسان در حال بررسی کنترل تأیید و توقف یک گردش‌کار خودکار در اتاق عملیات",
     author: "تیم nexation",
     readingTime: "۱۷ دقیقه مطالعه",
