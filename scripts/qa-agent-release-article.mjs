@@ -106,6 +106,7 @@ try {
     ]) {
       assert.ok(result.links.includes(href), "Missing internal link: " + href);
     }
+    assert.ok(!result.body.includes("]("), "Markdown link syntax must not leak into article text");
     assert.ok(!result.body.includes("╪"), "No mojibake in the article");
     assert.deepEqual(errors, []);
     await page.screenshot({ path: path.join(output, name + "-top.png") });
