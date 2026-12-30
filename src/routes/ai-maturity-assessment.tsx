@@ -18,13 +18,17 @@ type Stage = "intro" | "profile" | "questions" | "result";
 export const Route = createFileRoute("/ai-maturity-assessment")({
   head: () => ({
     meta: [
-      { title: "سنجش بلوغ هوش مصنوعی سازمان | nexation" },
+      { title: "سنجش بلوغ هوش مصنوعی سازمان | ارزیابی ۷ محور | Nexation" },
       {
         name: "description",
-        content: "ارزیابی بلوغ هوش مصنوعی سازمان در ۷ محور و دریافت امتیاز، نمودار و گزارش تحلیلی بر پایه چارچوب‌های معتبر جهانی.",
+        content: "خودارزیابی بلوغ هوش مصنوعی سازمان در ۷ محور؛ امتیاز اولیه را ببینید و برای دریافت گزارش کامل شامل تحلیل شکاف‌ها و پیشنهادهای اجرایی، درخواست ثبت کنید.",
       },
       { name: "robots", content: "index,follow,max-image-preview:large" },
-      { property: "og:title", content: "سنجش بلوغ هوش مصنوعی سازمان | nexation" },
+      { property: "og:title", content: "سنجش بلوغ هوش مصنوعی سازمان | ارزیابی ۷ محور | Nexation" },
+      {
+        property: "og:description",
+        content: "خودارزیابی بلوغ هوش مصنوعی سازمان در ۷ محور؛ امتیاز اولیه و مسیر درخواست گزارش کامل را ببینید.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://nexation.ir/ai-maturity-assessment" },
     ],
