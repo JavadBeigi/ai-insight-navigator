@@ -12,6 +12,159 @@ export type ArticleSeo = {
 };
 
 export const articleSeoBySlug: Record<string, ArticleSeo> = {
+  "ai-agent-tool-failure-recovery": {
+    metaTitle: "بازیابی خطای ابزار ایجنت هوش مصنوعی؛ راهنمای سازمانی | nexation",
+    metaDescription:
+      "مدیریت امن timeout، خطای 429 و قطع ابزار در AI Agent: retry محدود، idempotency، circuit breaker، checkpoint و مسیر ارجاع به اپراتور.",
+    image: "https://nexation.ir/blog/ai-agent-tool-failure-recovery.svg",
+    imageAlt: "ایجنت هوش مصنوعی در حال تغییر مسیر از ابزار مختل‌شده به مسیر بازیابی امن و کنترل‌شده",
+    author: "تیم nexation",
+    readingTime: "۱۲ دقیقه مطالعه",
+    keywords: [
+      "بازیابی خطای ابزار ایجنت هوش مصنوعی",
+      "خطای API در AI Agent",
+      "retry در ایجنت هوش مصنوعی",
+      "idempotency برای ایجنت",
+      "تاب‌آوری ایجنت سازمانی",
+      "مدیریت خطای ابزار هوش مصنوعی",
+    ],
+    sources: [
+      {
+        name: "Microsoft — Transient fault handling",
+        url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults",
+      },
+      {
+        name: "Microsoft — Circuit Breaker pattern",
+        url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      },
+      {
+        name: "Google Cloud — Retry strategy for Gemini API",
+        url: "https://docs.cloud.google.com/gemini/platform/models/retry-strategy",
+      },
+      {
+        name: "AWS Builders' Library — Timeouts, retries, and backoff with jitter",
+        url: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      },
+      {
+        name: "NIST — AI RMF Core: Manage 4.1",
+        url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      },
+    ],
+    relatedLinks: [
+      {
+        title: "تأیید انسانی ایجنت هوش مصنوعی",
+        href: "/blog/human-in-the-loop-ai-agent-approvals",
+      },
+      {
+        title: "ارزیابی ایجنت و KPIهای سازمانی",
+        href: "/blog/ai-agent-evaluation-enterprise-kpis",
+      },
+      {
+        title: "انتشار ایجنت؛ نسخه‌بندی و بازگشت امن",
+        href: "/blog/ai-agent-release-management",
+      },
+      {
+        title: "هویت ایجنت و معماری Zero Trust",
+        href: "/blog/zero-trust-ai-agent-identity",
+      },
+      { title: "سنجش بلوغ AI سازمان", href: "/ai-maturity-assessment" },
+    ],
+    faqs: [
+      {
+        question: "آیا بعد از timeout می‌توان همان ابزار را دوباره اجرا کرد؟",
+        answer:
+          "نه همیشه. timeout فقط می‌گوید پاسخ در مهلت مقرر نرسیده و ثابت نمی‌کند عملیات مقصد انجام نشده است. ابتدا وضعیت مقصد یا idempotency key را بررسی کنید؛ اگر نتیجه نامعلوم ماند، اقدام جانبی را به‌صورت خودکار تکرار نکنید.",
+      },
+      {
+        question: "کدام خطاها برای retry مناسب‌اند؟",
+        answer:
+          "فقط خطاهایی که طبق قرارداد API موقت‌اند، مانند برخی timeoutها، محدودیت نرخ یا خطاهای سرور. خطاهای ورودی و مجوز معمولاً با تکرار همان درخواست حل نمی‌شوند؛ قرارداد ارائه‌دهنده ملاک است.",
+      },
+      {
+        question: "idempotency key در ایجنت چه کاربردی دارد؟",
+        answer:
+          "این کلید یک قصد تجاری را میان تلاش‌های تکراری به هم پیوند می‌دهد تا سامانه مقصد، در صورت پشتیبانی، اثر جانبی را دوباره نسازد. کلید تازه برای هر retry نباید ساخته شود.",
+      },
+      {
+        question: "اگر نتیجهٔ ابزار همچنان نامعلوم بود چه کنیم؟",
+        answer:
+          "وضعیت را نامعلوم ثبت کنید، شناسه و شواهد فراخوانی را نگه دارید و بر اساس سطح ریسک به صف بررسی یا اپراتور مجاز ارجاع دهید. ایجنت نباید موفقیت یا شکست را حدس بزند.",
+      },
+    ],
+  },
+  "enterprise-ai-vendor-due-diligence": {
+    metaTitle: "ارزیابی فروشنده هوش مصنوعی؛ چک‌لیست سازمانی | nexation",
+    metaDescription:
+      "پیش از ورود داده سازمان به ابزار AI، حریم خصوصی، نگهداری و حذف داده، دسترسی زیرپردازنده‌ها، تغییر مدل، امنیت و برنامه خروج از سرویس را بسنجید.",
+    image: "https://nexation.ir/blog/enterprise-ai-vendor-due-diligence.svg",
+    imageAlt: "بررسی حریم خصوصی، امنیت داده و بندهای قراردادی فروشنده هوش مصنوعی پیش از ورود داده سازمان",
+    author: "تیم nexation",
+    readingTime: "۹ دقیقه مطالعه",
+    keywords: [
+      "ارزیابی فروشنده هوش مصنوعی",
+      "چک‌لیست خرید هوش مصنوعی سازمانی",
+      "حریم خصوصی داده در ابزار AI",
+      "امنیت فروشنده AI",
+      "ارزیابی ریسک تأمین‌کننده هوش مصنوعی",
+      "قرارداد هوش مصنوعی سازمانی",
+    ],
+    sources: [
+      {
+        name: "NIST — AI RMF: Generative AI Profile (AI 600-1)",
+        url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      },
+      {
+        name: "NIST — AI Risk Management Framework",
+        url: "https://www.nist.gov/itl/ai-risk-management-framework",
+      },
+      {
+        name: "OpenAI — Business data privacy, security, and compliance",
+        url: "https://openai.com/business-data/",
+      },
+      {
+        name: "Microsoft — Data, privacy, and security for Foundry Models",
+        url: "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+      },
+    ],
+    relatedLinks: [
+      {
+        title: "Shadow AI در سازمان؛ کشف ابزارهای پنهان و حاکمیت",
+        href: "/blog/shadow-ai-governance-enterprise",
+      },
+      {
+        title: "حاکمیت حافظهٔ ایجنت هوش مصنوعی",
+        href: "/blog/ai-agent-memory-governance",
+      },
+      {
+        title: "هویت ایجنت و معماری Zero Trust",
+        href: "/blog/zero-trust-ai-agent-identity",
+      },
+      { title: "سنجش بلوغ AI سازمان", href: "/ai-maturity-assessment" },
+      { title: "خدمات مشاورهٔ هوش مصنوعی", href: "/services/ai-consulting" },
+    ],
+    faqs: [
+      {
+        question: "آیا عبارت «داده برای آموزش استفاده نمی‌شود» برای ارزیابی فروشنده کافی است؟",
+        answer:
+          "خیر. باید محصول، نوع حساب، قابلیت‌های فعال، دورهٔ نگهداری، گزارش‌های ایمنی، زیرپردازنده‌ها و شرایط قرارداد جداگانه بررسی شوند.",
+      },
+      {
+        question: "پایلوت ارزیابی فروشنده را با چه داده‌ای شروع کنیم؟",
+        answer:
+          "با دادهٔ ساختگی، ناشناس‌سازی‌شده یا کم‌حساسیت آغاز کنید و حذف داده، کنترل دسترسی و لاگ‌گیری را هم در همان پیکربندی واقعی آزمایش کنید.",
+      },
+      {
+        question: "از فروشنده چه مدرکی برای امنیت بخواهیم؟",
+        answer:
+          "مدرکی بخواهید که محدودهٔ سرویس، منطقه، تاریخ و استثناهای ارزیابی را روشن کند؛ نام یک گواهی به‌تنهایی پوشش محصول مورد استفاده را ثابت نمی‌کند.",
+      },
+      {
+        question: "آیا این چک‌لیست گواهی یا رتبه‌بندی رسمی فروشنده است؟",
+        answer:
+          "خیر. این راهنمای عملی Nexation بر اساس منابع عمومی است و باید با حساسیت داده، کاربرد و الزامات قراردادی هر سازمان تطبیق داده شود.",
+      },
+    ],
+  },
   "ai-agent-release-management": {
     metaTitle: "انتشار ایجنت هوش مصنوعی در سازمان؛ نسخه‌بندی و بازگشت امن | nexation",
     metaDescription:
