@@ -1,4 +1,8 @@
 const articleCovers: Record<string, { src: string; alt: string }> = {
+  "ai-agent-tool-failure-recovery": {
+    src: "/blog/ai-agent-tool-failure-recovery.svg",
+    alt: "ایجنت هوش مصنوعی در حال تغییر مسیر از ابزار مختل‌شده به مسیر بازیابی امن و کنترل‌شده",
+  },
   "ai-agent-release-management": {
     src: "/blog/ai-agent-release-management.svg",
     alt: "نمودار چرخه نسخه‌بندی، آزمون و انتشار مرحله‌ای ایجنت هوش مصنوعی با مسیر بازگشت امن",

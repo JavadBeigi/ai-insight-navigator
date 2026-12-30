@@ -12,6 +12,86 @@ export type ArticleSeo = {
 };
 
 export const articleSeoBySlug: Record<string, ArticleSeo> = {
+  "ai-agent-tool-failure-recovery": {
+    metaTitle: "بازیابی خطای ابزار ایجنت هوش مصنوعی؛ راهنمای سازمانی | nexation",
+    metaDescription:
+      "مدیریت امن timeout، خطای 429 و قطع ابزار در AI Agent: retry محدود، idempotency، circuit breaker، checkpoint و مسیر ارجاع به اپراتور.",
+    image: "https://nexation.ir/blog/ai-agent-tool-failure-recovery.svg",
+    imageAlt: "ایجنت هوش مصنوعی در حال تغییر مسیر از ابزار مختل‌شده به مسیر بازیابی امن و کنترل‌شده",
+    author: "تیم nexation",
+    readingTime: "۱۲ دقیقه مطالعه",
+    keywords: [
+      "بازیابی خطای ابزار ایجنت هوش مصنوعی",
+      "خطای API در AI Agent",
+      "retry در ایجنت هوش مصنوعی",
+      "idempotency برای ایجنت",
+      "تاب‌آوری ایجنت سازمانی",
+      "مدیریت خطای ابزار هوش مصنوعی",
+    ],
+    sources: [
+      {
+        name: "Microsoft — Transient fault handling",
+        url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults",
+      },
+      {
+        name: "Microsoft — Circuit Breaker pattern",
+        url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+      },
+      {
+        name: "Google Cloud — Retry strategy for Gemini API",
+        url: "https://docs.cloud.google.com/gemini/platform/models/retry-strategy",
+      },
+      {
+        name: "AWS Builders' Library — Timeouts, retries, and backoff with jitter",
+        url: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      },
+      {
+        name: "NIST — AI RMF Core: Manage 4.1",
+        url: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      },
+    ],
+    relatedLinks: [
+      {
+        title: "تأیید انسانی ایجنت هوش مصنوعی",
+        href: "/blog/human-in-the-loop-ai-agent-approvals",
+      },
+      {
+        title: "ارزیابی ایجنت و KPIهای سازمانی",
+        href: "/blog/ai-agent-evaluation-enterprise-kpis",
+      },
+      {
+        title: "انتشار ایجنت؛ نسخه‌بندی و بازگشت امن",
+        href: "/blog/ai-agent-release-management",
+      },
+      {
+        title: "هویت ایجنت و معماری Zero Trust",
+        href: "/blog/zero-trust-ai-agent-identity",
+      },
+      { title: "سنجش بلوغ AI سازمان", href: "/ai-maturity-assessment" },
+    ],
+    faqs: [
+      {
+        question: "آیا بعد از timeout می‌توان همان ابزار را دوباره اجرا کرد؟",
+        answer:
+          "نه همیشه. timeout فقط می‌گوید پاسخ در مهلت مقرر نرسیده و ثابت نمی‌کند عملیات مقصد انجام نشده است. ابتدا وضعیت مقصد یا idempotency key را بررسی کنید؛ اگر نتیجه نامعلوم ماند، اقدام جانبی را به‌صورت خودکار تکرار نکنید.",
+      },
+      {
+        question: "کدام خطاها برای retry مناسب‌اند؟",
+        answer:
+          "فقط خطاهایی که طبق قرارداد API موقت‌اند، مانند برخی timeoutها، محدودیت نرخ یا خطاهای سرور. خطاهای ورودی و مجوز معمولاً با تکرار همان درخواست حل نمی‌شوند؛ قرارداد ارائه‌دهنده ملاک است.",
+      },
+      {
+        question: "idempotency key در ایجنت چه کاربردی دارد؟",
+        answer:
+          "این کلید یک قصد تجاری را میان تلاش‌های تکراری به هم پیوند می‌دهد تا سامانه مقصد، در صورت پشتیبانی، اثر جانبی را دوباره نسازد. کلید تازه برای هر retry نباید ساخته شود.",
+      },
+      {
+        question: "اگر نتیجهٔ ابزار همچنان نامعلوم بود چه کنیم؟",
+        answer:
+          "وضعیت را نامعلوم ثبت کنید، شناسه و شواهد فراخوانی را نگه دارید و بر اساس سطح ریسک به صف بررسی یا اپراتور مجاز ارجاع دهید. ایجنت نباید موفقیت یا شکست را حدس بزند.",
+      },
+    ],
+  },
   "ai-agent-release-management": {
     metaTitle: "انتشار ایجنت هوش مصنوعی در سازمان؛ نسخه‌بندی و بازگشت امن | nexation",
     metaDescription:
