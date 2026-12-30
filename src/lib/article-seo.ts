@@ -263,6 +263,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
       { title: "انتخاب معماری RAG، Workflow یا AI Agent", href: "/blog/rag-fine-tuning-ai-agent-decision-framework" },
       { title: "طراحی تأیید انسانی برای ایجنت", href: "/blog/human-in-the-loop-ai-agent-approvals" },
       { title: "سنجش بلوغ هوش مصنوعی سازمان", href: "/ai-maturity-assessment" },
+      { title: "طراحی و پیاده‌سازی AI Agent سازمانی", href: "/services/ai-agent-development" },
     ],
     faqs: [
       { question: "آیا انتخاب مدل ارزان‌تر همیشه هزینه ایجنت را کم می‌کند؟", answer: "خیر. اگر تلاش مجدد، شکست یا اصلاح انسانی بیشتر شود، هزینه هر نتیجه پذیرفته‌شده می‌تواند افزایش یابد. تصمیم را با ورودی و معیار پذیرش یکسان آزمایش کنید." },
@@ -691,6 +692,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
         title: "MCP چیست؟ اتصال ایجنت به ابزارهای سازمانی",
         href: "/blog/model-context-protocol-mcp-enterprise-guide",
       },
+      { title: "طراحی و پیاده‌سازی AI Agent سازمانی", href: "/services/ai-agent-development" },
     ],
     faqs: [
       {
@@ -818,6 +820,7 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
         title: "MCP چیست؟ اتصال ایجنت به ابزارهای سازمانی",
         href: "/blog/model-context-protocol-mcp-enterprise-guide",
       },
+      { title: "طراحی و پیاده‌سازی AI Agent سازمانی", href: "/services/ai-agent-development" },
     ],
   },
   "diamond-shaped-agentic-organization": {
