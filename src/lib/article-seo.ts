@@ -92,6 +92,79 @@ export const articleSeoBySlug: Record<string, ArticleSeo> = {
       },
     ],
   },
+  "enterprise-ai-vendor-due-diligence": {
+    metaTitle: "ارزیابی فروشنده هوش مصنوعی؛ چک‌لیست سازمانی | nexation",
+    metaDescription:
+      "پیش از ورود داده سازمان به ابزار AI، حریم خصوصی، نگهداری و حذف داده، دسترسی زیرپردازنده‌ها، تغییر مدل، امنیت و برنامه خروج از سرویس را بسنجید.",
+    image: "https://nexation.ir/blog/enterprise-ai-vendor-due-diligence.svg",
+    imageAlt: "بررسی حریم خصوصی، امنیت داده و بندهای قراردادی فروشنده هوش مصنوعی پیش از ورود داده سازمان",
+    author: "تیم nexation",
+    readingTime: "۹ دقیقه مطالعه",
+    keywords: [
+      "ارزیابی فروشنده هوش مصنوعی",
+      "چک‌لیست خرید هوش مصنوعی سازمانی",
+      "حریم خصوصی داده در ابزار AI",
+      "امنیت فروشنده AI",
+      "ارزیابی ریسک تأمین‌کننده هوش مصنوعی",
+      "قرارداد هوش مصنوعی سازمانی",
+    ],
+    sources: [
+      {
+        name: "NIST — AI RMF: Generative AI Profile (AI 600-1)",
+        url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      },
+      {
+        name: "NIST — AI Risk Management Framework",
+        url: "https://www.nist.gov/itl/ai-risk-management-framework",
+      },
+      {
+        name: "OpenAI — Business data privacy, security, and compliance",
+        url: "https://openai.com/business-data/",
+      },
+      {
+        name: "Microsoft — Data, privacy, and security for Foundry Models",
+        url: "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+      },
+    ],
+    relatedLinks: [
+      {
+        title: "Shadow AI در سازمان؛ کشف ابزارهای پنهان و حاکمیت",
+        href: "/blog/shadow-ai-governance-enterprise",
+      },
+      {
+        title: "حاکمیت حافظهٔ ایجنت هوش مصنوعی",
+        href: "/blog/ai-agent-memory-governance",
+      },
+      {
+        title: "هویت ایجنت و معماری Zero Trust",
+        href: "/blog/zero-trust-ai-agent-identity",
+      },
+      { title: "سنجش بلوغ AI سازمان", href: "/ai-maturity-assessment" },
+      { title: "خدمات مشاورهٔ هوش مصنوعی", href: "/services/ai-consulting" },
+    ],
+    faqs: [
+      {
+        question: "آیا عبارت «داده برای آموزش استفاده نمی‌شود» برای ارزیابی فروشنده کافی است؟",
+        answer:
+          "خیر. باید محصول، نوع حساب، قابلیت‌های فعال، دورهٔ نگهداری، گزارش‌های ایمنی، زیرپردازنده‌ها و شرایط قرارداد جداگانه بررسی شوند.",
+      },
+      {
+        question: "پایلوت ارزیابی فروشنده را با چه داده‌ای شروع کنیم؟",
+        answer:
+          "با دادهٔ ساختگی، ناشناس‌سازی‌شده یا کم‌حساسیت آغاز کنید و حذف داده، کنترل دسترسی و لاگ‌گیری را هم در همان پیکربندی واقعی آزمایش کنید.",
+      },
+      {
+        question: "از فروشنده چه مدرکی برای امنیت بخواهیم؟",
+        answer:
+          "مدرکی بخواهید که محدودهٔ سرویس، منطقه، تاریخ و استثناهای ارزیابی را روشن کند؛ نام یک گواهی به‌تنهایی پوشش محصول مورد استفاده را ثابت نمی‌کند.",
+      },
+      {
+        question: "آیا این چک‌لیست گواهی یا رتبه‌بندی رسمی فروشنده است؟",
+        answer:
+          "خیر. این راهنمای عملی Nexation بر اساس منابع عمومی است و باید با حساسیت داده، کاربرد و الزامات قراردادی هر سازمان تطبیق داده شود.",
+      },
+    ],
+  },
   "ai-agent-release-management": {
     metaTitle: "انتشار ایجنت هوش مصنوعی در سازمان؛ نسخه‌بندی و بازگشت امن | nexation",
     metaDescription:

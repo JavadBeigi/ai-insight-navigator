@@ -3,6 +3,10 @@ const articleCovers: Record<string, { src: string; alt: string }> = {
     src: "/blog/ai-agent-tool-failure-recovery.svg",
     alt: "ایجنت هوش مصنوعی در حال تغییر مسیر از ابزار مختل‌شده به مسیر بازیابی امن و کنترل‌شده",
   },
+  "enterprise-ai-vendor-due-diligence": {
+    src: "/blog/enterprise-ai-vendor-due-diligence.svg",
+    alt: "بررسی حریم خصوصی، امنیت داده و بندهای قراردادی فروشنده هوش مصنوعی پیش از ورود داده سازمان",
+  },
   "ai-agent-release-management": {
     src: "/blog/ai-agent-release-management.svg",
     alt: "نمودار چرخه نسخه‌بندی، آزمون و انتشار مرحله‌ای ایجنت هوش مصنوعی با مسیر بازگشت امن",
