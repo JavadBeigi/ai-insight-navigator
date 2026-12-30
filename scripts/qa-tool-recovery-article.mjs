@@ -96,6 +96,10 @@ try {
         (schema) => schema["@type"] === "FAQPage" && schema.mainEntity.length === 4,
       ),
     );
+    assert.ok(
+      result.links.includes("https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"),
+      "The inline NIST source must render as a clickable HTTPS link",
+    );
     for (const href of [
       "/blog/human-in-the-loop-ai-agent-approvals",
       "/blog/ai-agent-evaluation-enterprise-kpis",

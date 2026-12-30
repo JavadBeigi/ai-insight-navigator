@@ -13,11 +13,24 @@ import type { Database } from "@/lib/database.types";
 type Article = Database["public"]["Tables"]["articles"]["Row"];
 
 function renderInlineLinks(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\(\/(?:blog\/[a-z0-9-]+|ai-maturity-assessment)\)|\*\*[^*]+\*\*|`[^`]+`)/g);
+  const parts = text.split(/(\[[^\]]+\]\((?:\/(?:blog\/[a-z0-9-]+|ai-maturity-assessment)|https:\/\/[^)\s]+)\)|\*\*[^*]+\*\*|`[^`]+`)/g);
 
   return parts.map((part, index) => {
-    const match = part.match(/^\[([^\]]+)\]\((\/(?:blog\/[a-z0-9-]+|ai-maturity-assessment))\)$/);
+    const match = part.match(/^\[([^\]]+)\]\((\/(?:blog\/[a-z0-9-]+|ai-maturity-assessment)|https:\/\/[^)\s]+)\)$/);
     if (match) {
+      if (match[2].startsWith("https://")) {
+        return (
+          <a
+            key={`${match[2]}-${index}`}
+            href={match[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-cyan underline-offset-4 hover:underline"
+          >
+            {match[1]}
+          </a>
+        );
+      }
       return (
         <Link key={`${match[2]}-${index}`} to={match[2]} className="font-bold text-cyan underline-offset-4 hover:underline">
           {match[1]}
